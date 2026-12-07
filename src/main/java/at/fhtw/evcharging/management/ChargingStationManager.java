@@ -1,5 +1,7 @@
 package at.fhtw.evcharging.management;
 
+import at.fhtw.evcharging.model.ChargingMode;
+import at.fhtw.evcharging.model.ChargingPoint;
 import at.fhtw.evcharging.model.ChargingStation;
 
 import java.util.ArrayList;
@@ -41,5 +43,37 @@ public class ChargingStationManager {
     /** US1.2: list all Charging Stations in the order they were created. */
     public List<ChargingStation> getChargingStations() {
         return new ArrayList<>(chargingStations.values());
+    }
+
+    /**
+     * US2.1: add a Charging Point with a Charging Mode to a Charging Station.
+     * The Charging Point ID must be unique in the whole EV Charging Network.
+     */
+    public ChargingPoint addChargingPoint(String chargingStationName, String chargingPointId, ChargingMode chargingMode) {
+        ChargingStation chargingStation = getChargingStation(chargingStationName);
+        if (findChargingPoint(chargingPointId) != null) {
+            throw new IllegalArgumentException("A Charging Point with the ID '" + chargingPointId + "' already exists.");
+        }
+        ChargingPoint chargingPoint = new ChargingPoint(chargingPointId, chargingMode);
+        chargingStation.addChargingPoint(chargingPoint);
+        return chargingPoint;
+    }
+
+    public ChargingPoint getChargingPoint(String chargingPointId) {
+        ChargingPoint chargingPoint = findChargingPoint(chargingPointId);
+        if (chargingPoint == null) {
+            throw new IllegalArgumentException("There is no Charging Point with the ID '" + chargingPointId + "'.");
+        }
+        return chargingPoint;
+    }
+
+    private ChargingPoint findChargingPoint(String chargingPointId) {
+        for (ChargingStation chargingStation : chargingStations.values()) {
+            ChargingPoint chargingPoint = chargingStation.getChargingPoint(chargingPointId);
+            if (chargingPoint != null) {
+                return chargingPoint;
+            }
+        }
+        return null;
     }
 }

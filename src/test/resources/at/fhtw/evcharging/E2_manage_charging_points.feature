@@ -1,0 +1,75 @@
+@E2
+Feature: E2 Manage Charging Points
+  As the Owner, I want to manage the Charging Points of my Charging Stations,
+  so that Customers find working Charging Points with the Charging Mode they need.
+
+  Background:
+    Given the following Charging Stations exist:
+      | name                | location                      |
+      | Vienna Central      | Vienna, Karlsplatz 1          |
+      | Vienna Airport      | Schwechat, Airport Parking P4 |
+      | Graz Main Square    | Graz, Hauptplatz 5            |
+      | Linz Danube         | Linz, Donaulaende 10          |
+      | Salzburg Old Town   | Salzburg, Mirabellplatz 2     |
+      | Innsbruck Nordkette | Innsbruck, Rennweg 3          |
+      | Klagenfurt Lakeside | Klagenfurt, Lakeside Park 3   |
+      | St. Poelten Center  | St. Poelten, Rathausplatz 1   |
+      | Bregenz Harbour     | Bregenz, Seestrasse 4         |
+      | Eisenstadt Palace   | Eisenstadt, Esterhazyplatz 1  |
+    And the following Charging Points exist:
+      | chargingStation     | chargingPointId | chargingMode |
+      | Vienna Central      | VC-1            | AC           |
+      | Vienna Central      | VC-2            | AC           |
+      | Vienna Central      | VC-3            | DC           |
+      | Vienna Airport      | VA-1            | AC           |
+      | Vienna Airport      | VA-2            | DC           |
+      | Vienna Airport      | VA-3            | DC           |
+      | Vienna Airport      | VA-4            | DC           |
+      | Vienna Airport      | VA-5            | AC           |
+      | Graz Main Square    | GM-1            | AC           |
+      | Graz Main Square    | GM-2            | DC           |
+      | Linz Danube         | LD-1            | AC           |
+      | Linz Danube         | LD-2            | AC           |
+      | Linz Danube         | LD-3            | DC           |
+      | Linz Danube         | LD-4            | DC           |
+      | Salzburg Old Town   | SO-1            | AC           |
+      | Salzburg Old Town   | SO-2            | DC           |
+      | Innsbruck Nordkette | IN-1            | AC           |
+      | Innsbruck Nordkette | IN-2            | AC           |
+      | Innsbruck Nordkette | IN-3            | DC           |
+      | Klagenfurt Lakeside | KL-1            | AC           |
+      | Klagenfurt Lakeside | KL-2            | DC           |
+      | Klagenfurt Lakeside | KL-3            | DC           |
+      | Klagenfurt Lakeside | KL-4            | AC           |
+      | St. Poelten Center  | SP-1            | AC           |
+      | St. Poelten Center  | SP-2            | DC           |
+      | Bregenz Harbour     | BH-1            | AC           |
+      | Bregenz Harbour     | BH-2            | AC           |
+      | Bregenz Harbour     | BH-3            | DC           |
+      | Bregenz Harbour     | BH-4            | DC           |
+      | Bregenz Harbour     | BH-5            | DC           |
+      | Eisenstadt Palace   | EP-1            | AC           |
+      | Eisenstadt Palace   | EP-2            | DC           |
+      | Eisenstadt Palace   | EP-3            | AC           |
+
+  # US2.1: As the Owner, I want to add a Charging Point with the Charging Mode AC or DC to a Charging Station,
+  #        so that Customers can charge there.
+  @US2.1
+  Scenario: Owner adds an AC Charging Point to a Charging Station
+    When the Owner adds the Charging Point "GM-3" with the Charging Mode "AC" to the Charging Station "Graz Main Square"
+    Then the Charging Station "Graz Main Square" has 3 Charging Points
+    And the Charging Point "GM-3" has the Charging Mode "AC"
+    And the Charging Point "GM-3" has the Operating Status "AVAILABLE"
+
+  @US2.1
+  Scenario: Owner adds a DC Charging Point to a Charging Station
+    When the Owner adds the Charging Point "SO-3" with the Charging Mode "DC" to the Charging Station "Salzburg Old Town"
+    Then the Charging Station "Salzburg Old Town" has 3 Charging Points
+    And the Charging Point "SO-3" has the Charging Mode "DC"
+    And the Charging Point "SO-3" has the Operating Status "AVAILABLE"
+
+  @US2.1
+  Scenario: Owner cannot add a sixth Charging Point to a Charging Station
+    When the Owner tries to add the Charging Point "VA-6" with the Charging Mode "DC" to the Charging Station "Vienna Airport"
+    Then the action is rejected with the message "The Charging Station 'Vienna Airport' already has 5 Charging Points."
+    And the Charging Station "Vienna Airport" has 5 Charging Points

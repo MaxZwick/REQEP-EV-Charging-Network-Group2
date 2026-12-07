@@ -1,6 +1,8 @@
 package at.fhtw.evcharging;
 
 import at.fhtw.evcharging.management.ChargingStationManager;
+import at.fhtw.evcharging.model.ChargingMode;
+import at.fhtw.evcharging.model.ChargingPoint;
 import at.fhtw.evcharging.model.ChargingStation;
 
 import java.util.List;
@@ -25,12 +27,50 @@ public class Main {
             {"Eisenstadt Palace", "Eisenstadt, Esterhazyplatz 1"},
     };
 
+    /** The same 33 Charging Points as in the feature files: Charging Station, ID, Charging Mode. */
+    static final String[][] CHARGING_POINTS = {
+            {"Vienna Central", "VC-1", "AC"},
+            {"Vienna Central", "VC-2", "AC"},
+            {"Vienna Central", "VC-3", "DC"},
+            {"Vienna Airport", "VA-1", "AC"},
+            {"Vienna Airport", "VA-2", "DC"},
+            {"Vienna Airport", "VA-3", "DC"},
+            {"Vienna Airport", "VA-4", "DC"},
+            {"Vienna Airport", "VA-5", "AC"},
+            {"Graz Main Square", "GM-1", "AC"},
+            {"Graz Main Square", "GM-2", "DC"},
+            {"Linz Danube", "LD-1", "AC"},
+            {"Linz Danube", "LD-2", "AC"},
+            {"Linz Danube", "LD-3", "DC"},
+            {"Linz Danube", "LD-4", "DC"},
+            {"Salzburg Old Town", "SO-1", "AC"},
+            {"Salzburg Old Town", "SO-2", "DC"},
+            {"Innsbruck Nordkette", "IN-1", "AC"},
+            {"Innsbruck Nordkette", "IN-2", "AC"},
+            {"Innsbruck Nordkette", "IN-3", "DC"},
+            {"Klagenfurt Lakeside", "KL-1", "AC"},
+            {"Klagenfurt Lakeside", "KL-2", "DC"},
+            {"Klagenfurt Lakeside", "KL-3", "DC"},
+            {"Klagenfurt Lakeside", "KL-4", "AC"},
+            {"St. Poelten Center", "SP-1", "AC"},
+            {"St. Poelten Center", "SP-2", "DC"},
+            {"Bregenz Harbour", "BH-1", "AC"},
+            {"Bregenz Harbour", "BH-2", "AC"},
+            {"Bregenz Harbour", "BH-3", "DC"},
+            {"Bregenz Harbour", "BH-4", "DC"},
+            {"Bregenz Harbour", "BH-5", "DC"},
+            {"Eisenstadt Palace", "EP-1", "AC"},
+            {"Eisenstadt Palace", "EP-2", "DC"},
+            {"Eisenstadt Palace", "EP-3", "AC"},
+    };
+
     private final ChargingStationManager chargingStationManager = new ChargingStationManager();
 
     public static void main(String[] args) {
         Main main = new Main();
         main.demoCreateChargingStations();
         main.demoListChargingStations();
+        main.demoAddChargingPoints();
     }
 
     /** US1.1: the Owner creates Charging Stations. */
@@ -54,6 +94,20 @@ public class Main {
         System.out.println("The EV Charging Network has " + chargingStations.size() + " Charging Stations:");
         for (ChargingStation chargingStation : chargingStations) {
             System.out.println("- " + chargingStation);
+        }
+    }
+
+    /** US2.1: the Owner adds Charging Points with Charging Mode AC or DC. */
+    void demoAddChargingPoints() {
+        printHeader("US2.1 Add Charging Point with Charging Mode");
+        for (String[] point : CHARGING_POINTS) {
+            ChargingPoint added = chargingStationManager.addChargingPoint(point[0], point[1], ChargingMode.valueOf(point[2]));
+            System.out.println("Added to " + point[0] + ": " + added);
+        }
+        try {
+            chargingStationManager.addChargingPoint("Vienna Airport", "VA-6", ChargingMode.DC);
+        } catch (IllegalStateException e) {
+            System.out.println("Rejected: " + e.getMessage());
         }
     }
 
