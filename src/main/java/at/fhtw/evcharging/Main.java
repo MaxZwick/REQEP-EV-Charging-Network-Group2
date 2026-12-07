@@ -1,9 +1,11 @@
 package at.fhtw.evcharging;
 
 import at.fhtw.evcharging.management.ChargingStationManager;
+import at.fhtw.evcharging.management.CustomerManager;
 import at.fhtw.evcharging.model.ChargingMode;
 import at.fhtw.evcharging.model.ChargingPoint;
 import at.fhtw.evcharging.model.ChargingStation;
+import at.fhtw.evcharging.model.Customer;
 import at.fhtw.evcharging.model.OperatingStatus;
 
 import java.util.List;
@@ -65,7 +67,17 @@ public class Main {
             {"Eisenstadt Palace", "EP-3", "AC"},
     };
 
+    /** The same 5 Customers as in the feature files: name, email. */
+    static final String[][] CUSTOMERS = {
+            {"Anna Berger", "anna.berger@example.com"},
+            {"Felix Huber", "felix.huber@example.com"},
+            {"Sophie Wagner", "sophie.wagner@example.com"},
+            {"David Gruber", "david.gruber@example.com"},
+            {"Laura Steiner", "laura.steiner@example.com"},
+    };
+
     private final ChargingStationManager chargingStationManager = new ChargingStationManager();
+    private final CustomerManager customerManager = new CustomerManager();
 
     public static void main(String[] args) {
         Main main = new Main();
@@ -74,6 +86,7 @@ public class Main {
         main.demoAddChargingPoints();
         main.demoListChargingPoints();
         main.demoChangeOperatingStatus();
+        main.demoRegisterCustomers();
     }
 
     /** US1.1: the Owner creates Charging Stations. */
@@ -133,6 +146,20 @@ public class Main {
         chargingStationManager.setOperatingStatus("VC-2", OperatingStatus.AVAILABLE);
         System.out.println("VC-2 is repaired: " + viennaCentral.getChargingPoints());
         System.out.println("Available at Vienna Central: " + viennaCentral.getAvailableChargingPoints().size());
+    }
+
+    /** US7.1: Customers register with personal data and get an own Customer Account. */
+    void demoRegisterCustomers() {
+        printHeader("US7.1 Register with personal data");
+        for (String[] data : CUSTOMERS) {
+            Customer customer = customerManager.registerCustomer(data[0], data[1]);
+            System.out.printf("Registered: %s, Balance %.2f EUR%n", customer, customer.getCustomerAccount().getBalance());
+        }
+        try {
+            customerManager.registerCustomer("Max Muster", "max.muster.example.com");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Rejected: " + e.getMessage());
+        }
     }
 
     private static void printHeader(String title) {
