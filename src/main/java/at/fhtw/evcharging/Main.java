@@ -9,6 +9,7 @@ import at.fhtw.evcharging.model.Customer;
 import at.fhtw.evcharging.model.OperatingStatus;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Demo program: shows the business logic of the EV Charging Network
@@ -87,6 +88,7 @@ public class Main {
         main.demoListChargingPoints();
         main.demoChangeOperatingStatus();
         main.demoRegisterCustomers();
+        main.demoListCustomers();
     }
 
     /** US1.1: the Owner creates Charging Stations. */
@@ -153,12 +155,22 @@ public class Main {
         printHeader("US7.1 Register with personal data");
         for (String[] data : CUSTOMERS) {
             Customer customer = customerManager.registerCustomer(data[0], data[1]);
-            System.out.printf("Registered: %s, Balance %.2f EUR%n", customer, customer.getCustomerAccount().getBalance());
+            System.out.printf(Locale.ROOT, "Registered: %s, Balance %.2f EUR%n", customer, customer.getCustomerAccount().getBalance());
         }
         try {
             customerManager.registerCustomer("Max Muster", "max.muster.example.com");
         } catch (IllegalArgumentException e) {
             System.out.println("Rejected: " + e.getMessage());
+        }
+    }
+
+    /** US5.1: the Owner sees all registered Customers. */
+    void demoListCustomers() {
+        printHeader("US5.1 List registered Customers");
+        List<Customer> customers = customerManager.getCustomers();
+        System.out.println("The EV Charging Network has " + customers.size() + " registered Customers:");
+        for (Customer customer : customers) {
+            System.out.println("- " + customer);
         }
     }
 

@@ -3,6 +3,7 @@ package at.fhtw.evcharging.steps;
 import at.fhtw.evcharging.TestContext;
 import at.fhtw.evcharging.model.Customer;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
@@ -35,6 +36,11 @@ public class CustomerSteps {
         } catch (IllegalArgumentException e) {
             context.lastErrorMessage = e.getMessage();
         }
+    }
+
+    @Given("the following Customers are registered:")
+    public void theFollowingCustomersAreRegistered(DataTable dataTable) {
+        theFollowingCustomersRegister(dataTable);
     }
 
     @When("the following Customers register:")
@@ -74,5 +80,32 @@ public class CustomerSteps {
                 .filter(customer -> customer.getName().equals(name))
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("No Customer with the name '" + name + "' is registered."));
+    }
+
+    @When("the Owner lists all registered Customers")
+    public void theOwnerListsAllRegisteredCustomers() {
+        context.listedCustomers = context.customerManager.getCustomers();
+    }
+
+    @Then("the list contains {int} Customers")
+    public void theListContainsCustomers(int expected) {
+        assertThat(context.listedCustomers).hasSize(expected);
+    }
+
+    @Then("the list shows the following Customers:")
+    public void theListShowsTheFollowingCustomers(DataTable dataTable) {
+        List<String> expected = dataTable.asMaps().stream()
+                .map(row -> row.get("customerId") + " | " + row.get("name") + " | " + row.get("email"))
+                .toList();
+        List<String> actual = context.listedCustomers.stream()
+                .map(customer -> customer.getCustomerId() + " | " + customer.getName() + " | " + customer.getEmail())
+                .toList();
+        assertThat(actual).containsExactlyElementsOf(expected);
+    }
+
+    @Then("the list contains the Customer {string} with the Customer ID {string}")
+    public void theListContainsTheCustomer(String name, String customerId) {
+        assertThat(context.listedCustomers)
+                .anyMatch(customer -> customer.getName().equals(name) && customer.getCustomerId().equals(customerId));
     }
 }

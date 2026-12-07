@@ -4,6 +4,7 @@ import at.fhtw.evcharging.management.ChargingStationManager;
 import at.fhtw.evcharging.management.CustomerManager;
 import at.fhtw.evcharging.model.ChargingPoint;
 import at.fhtw.evcharging.model.ChargingStation;
+import at.fhtw.evcharging.model.Customer;
 
 import java.util.List;
 
@@ -21,6 +22,9 @@ public class TestContext {
 
     /** Result of the last "list Charging Points" action. */
     public List<ChargingPoint> listedChargingPoints;
+
+    /** Result of the last "list Customers" action. */
+    public List<Customer> listedCustomers;
 
     /** Message of the last rejected action, or null. */
     public String lastErrorMessage;
