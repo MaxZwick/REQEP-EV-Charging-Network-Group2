@@ -1,11 +1,13 @@
 package at.fhtw.evcharging.steps;
 
 import at.fhtw.evcharging.TestContext;
+import at.fhtw.evcharging.model.ChargingStation;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -55,5 +57,31 @@ public class ChargingStationSteps {
     @Then("the action is rejected with the message {string}")
     public void theActionIsRejectedWithTheMessage(String message) {
         assertThat(context.lastErrorMessage).isEqualTo(message);
+    }
+
+    @When("the Owner lists all Charging Stations")
+    public void theOwnerListsAllChargingStations() {
+        context.listedChargingStations = context.chargingStationManager.getChargingStations();
+    }
+
+    @Then("the list contains {int} Charging Stations")
+    public void theListContainsChargingStations(int expected) {
+        assertThat(context.listedChargingStations).hasSize(expected);
+    }
+
+    @Then("the list shows the following Charging Stations:")
+    public void theListShowsTheFollowingChargingStations(DataTable dataTable) {
+        List<String> expected = dataTable.asMaps().stream()
+                .map(row -> row.get("name") + " | " + row.get("location"))
+                .toList();
+        List<String> actual = context.listedChargingStations.stream()
+                .map(station -> station.getName() + " | " + station.getLocation())
+                .toList();
+        assertThat(actual).containsExactlyElementsOf(expected);
+    }
+
+    @Then("the list contains the Charging Station {string}")
+    public void theListContainsTheChargingStation(String name) {
+        assertThat(context.listedChargingStations).extracting(ChargingStation::getName).contains(name);
     }
 }

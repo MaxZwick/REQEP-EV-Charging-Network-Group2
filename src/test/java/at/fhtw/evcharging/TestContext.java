@@ -1,6 +1,9 @@
 package at.fhtw.evcharging;
 
 import at.fhtw.evcharging.management.ChargingStationManager;
+import at.fhtw.evcharging.model.ChargingStation;
+
+import java.util.List;
 
 /**
  * Shared state of one scenario. Cucumber (PicoContainer) creates a new
@@ -9,6 +12,9 @@ import at.fhtw.evcharging.management.ChargingStationManager;
 public class TestContext {
 
     public final ChargingStationManager chargingStationManager = new ChargingStationManager();
+
+    /** Result of the last "list Charging Stations" action. */
+    public List<ChargingStation> listedChargingStations;
 
     /** Message of the last rejected action, or null. */
     public String lastErrorMessage;

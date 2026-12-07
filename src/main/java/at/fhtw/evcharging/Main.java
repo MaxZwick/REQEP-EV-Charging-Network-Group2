@@ -3,6 +3,8 @@ package at.fhtw.evcharging;
 import at.fhtw.evcharging.management.ChargingStationManager;
 import at.fhtw.evcharging.model.ChargingStation;
 
+import java.util.List;
+
 /**
  * Demo program: shows the business logic of the EV Charging Network
  * independently of the Cucumber step definitions.
@@ -28,6 +30,7 @@ public class Main {
     public static void main(String[] args) {
         Main main = new Main();
         main.demoCreateChargingStations();
+        main.demoListChargingStations();
     }
 
     /** US1.1: the Owner creates Charging Stations. */
@@ -41,6 +44,16 @@ public class Main {
             chargingStationManager.createChargingStation("Vienna Central", "Vienna, Praterstern 1");
         } catch (IllegalArgumentException e) {
             System.out.println("Rejected: " + e.getMessage());
+        }
+    }
+
+    /** US1.2: the Owner lists all Charging Stations. */
+    void demoListChargingStations() {
+        printHeader("US1.2 List Charging Stations");
+        List<ChargingStation> chargingStations = chargingStationManager.getChargingStations();
+        System.out.println("The EV Charging Network has " + chargingStations.size() + " Charging Stations:");
+        for (ChargingStation chargingStation : chargingStations) {
+            System.out.println("- " + chargingStation);
         }
     }
 
