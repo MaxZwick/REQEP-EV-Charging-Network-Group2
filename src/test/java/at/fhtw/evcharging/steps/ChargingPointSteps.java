@@ -7,6 +7,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -59,5 +60,26 @@ public class ChargingPointSteps {
     public void theChargingPointHasTheOperatingStatus(String chargingPointId, String operatingStatus) {
         assertThat(context.chargingStationManager.getChargingPoint(chargingPointId).getOperatingStatus().name())
                 .isEqualTo(operatingStatus);
+    }
+
+    @When("the Owner lists the Charging Points of the Charging Station {string}")
+    public void theOwnerListsTheChargingPointsOf(String chargingStation) {
+        context.listedChargingPoints = context.chargingStationManager.getChargingStation(chargingStation).getChargingPoints();
+    }
+
+    @Then("the list contains {int} Charging Points")
+    public void theListContainsChargingPoints(int expected) {
+        assertThat(context.listedChargingPoints).hasSize(expected);
+    }
+
+    @Then("the list shows the following Charging Points:")
+    public void theListShowsTheFollowingChargingPoints(DataTable dataTable) {
+        List<String> expected = dataTable.asMaps().stream()
+                .map(row -> row.get("chargingPointId") + " | " + row.get("chargingMode") + " | " + row.get("operatingStatus"))
+                .toList();
+        List<String> actual = context.listedChargingPoints.stream()
+                .map(point -> point.getChargingPointId() + " | " + point.getChargingMode() + " | " + point.getOperatingStatus())
+                .toList();
+        assertThat(actual).containsExactlyElementsOf(expected);
     }
 }

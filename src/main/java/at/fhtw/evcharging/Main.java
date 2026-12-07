@@ -71,6 +71,7 @@ public class Main {
         main.demoCreateChargingStations();
         main.demoListChargingStations();
         main.demoAddChargingPoints();
+        main.demoListChargingPoints();
     }
 
     /** US1.1: the Owner creates Charging Stations. */
@@ -108,6 +109,15 @@ public class Main {
             chargingStationManager.addChargingPoint("Vienna Airport", "VA-6", ChargingMode.DC);
         } catch (IllegalStateException e) {
             System.out.println("Rejected: " + e.getMessage());
+        }
+    }
+
+    /** US2.2: the Owner sees all Charging Points of each Charging Station. */
+    void demoListChargingPoints() {
+        printHeader("US2.2 List Charging Points of a Charging Station");
+        for (ChargingStation chargingStation : chargingStationManager.getChargingStations()) {
+            List<ChargingPoint> chargingPoints = chargingStation.getChargingPoints();
+            System.out.println(chargingStation.getName() + " has " + chargingPoints.size() + " Charging Points: " + chargingPoints);
         }
     }
 

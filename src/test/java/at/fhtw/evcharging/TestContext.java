@@ -1,6 +1,7 @@
 package at.fhtw.evcharging;
 
 import at.fhtw.evcharging.management.ChargingStationManager;
+import at.fhtw.evcharging.model.ChargingPoint;
 import at.fhtw.evcharging.model.ChargingStation;
 
 import java.util.List;
@@ -15,6 +16,9 @@ public class TestContext {
 
     /** Result of the last "list Charging Stations" action. */
     public List<ChargingStation> listedChargingStations;
+
+    /** Result of the last "list Charging Points" action. */
+    public List<ChargingPoint> listedChargingPoints;
 
     /** Message of the last rejected action, or null. */
     public String lastErrorMessage;

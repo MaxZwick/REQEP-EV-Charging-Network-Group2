@@ -73,3 +73,35 @@ Feature: E2 Manage Charging Points
     When the Owner tries to add the Charging Point "VA-6" with the Charging Mode "DC" to the Charging Station "Vienna Airport"
     Then the action is rejected with the message "The Charging Station 'Vienna Airport' already has 5 Charging Points."
     And the Charging Station "Vienna Airport" has 5 Charging Points
+
+  # US2.2: As the Owner, I want to see all Charging Points of a Charging Station,
+  #        so that I know what each location offers.
+  @US2.2
+  Scenario: Owner sees all Charging Points of a Charging Station with Charging Mode and Operating Status
+    When the Owner lists the Charging Points of the Charging Station "Vienna Airport"
+    Then the list contains 5 Charging Points
+    And the list shows the following Charging Points:
+      | chargingPointId | chargingMode | operatingStatus |
+      | VA-1            | AC           | AVAILABLE       |
+      | VA-2            | DC           | AVAILABLE       |
+      | VA-3            | DC           | AVAILABLE       |
+      | VA-4            | DC           | AVAILABLE       |
+      | VA-5            | AC           | AVAILABLE       |
+
+  @US2.2
+  Scenario Outline: Every Charging Station has between 2 and 5 Charging Points
+    When the Owner lists the Charging Points of the Charging Station "<chargingStation>"
+    Then the list contains <count> Charging Points
+
+    Examples:
+      | chargingStation     | count |
+      | Vienna Central      | 3     |
+      | Vienna Airport      | 5     |
+      | Graz Main Square    | 2     |
+      | Linz Danube         | 4     |
+      | Salzburg Old Town   | 2     |
+      | Innsbruck Nordkette | 3     |
+      | Klagenfurt Lakeside | 4     |
+      | St. Poelten Center  | 2     |
+      | Bregenz Harbour     | 5     |
+      | Eisenstadt Palace   | 3     |
