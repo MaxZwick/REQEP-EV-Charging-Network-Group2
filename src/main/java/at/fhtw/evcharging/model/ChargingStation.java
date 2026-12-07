@@ -49,6 +49,11 @@ public class ChargingStation {
         return new ArrayList<>(chargingPoints);
     }
 
+    /** Charging Points that Customers can use right now (Operating Status AVAILABLE). */
+    public List<ChargingPoint> getAvailableChargingPoints() {
+        return chargingPoints.stream().filter(ChargingPoint::isAvailable).toList();
+    }
+
     @Override
     public String toString() {
         return name + " (" + location + ")";

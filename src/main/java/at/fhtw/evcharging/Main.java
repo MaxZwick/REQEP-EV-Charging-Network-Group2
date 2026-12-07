@@ -4,6 +4,7 @@ import at.fhtw.evcharging.management.ChargingStationManager;
 import at.fhtw.evcharging.model.ChargingMode;
 import at.fhtw.evcharging.model.ChargingPoint;
 import at.fhtw.evcharging.model.ChargingStation;
+import at.fhtw.evcharging.model.OperatingStatus;
 
 import java.util.List;
 
@@ -72,6 +73,7 @@ public class Main {
         main.demoListChargingStations();
         main.demoAddChargingPoints();
         main.demoListChargingPoints();
+        main.demoChangeOperatingStatus();
     }
 
     /** US1.1: the Owner creates Charging Stations. */
@@ -119,6 +121,18 @@ public class Main {
             List<ChargingPoint> chargingPoints = chargingStation.getChargingPoints();
             System.out.println(chargingStation.getName() + " has " + chargingPoints.size() + " Charging Points: " + chargingPoints);
         }
+    }
+
+    /** US2.3: the Owner changes the Operating Status when a Charging Point breaks and when it is repaired. */
+    void demoChangeOperatingStatus() {
+        printHeader("US2.3 Change Operating Status of a Charging Point");
+        ChargingStation viennaCentral = chargingStationManager.getChargingStation("Vienna Central");
+        chargingStationManager.setOperatingStatus("VC-2", OperatingStatus.OUT_OF_ORDER);
+        System.out.println("VC-2 is broken: " + viennaCentral.getChargingPoints());
+        System.out.println("Available at Vienna Central: " + viennaCentral.getAvailableChargingPoints().size());
+        chargingStationManager.setOperatingStatus("VC-2", OperatingStatus.AVAILABLE);
+        System.out.println("VC-2 is repaired: " + viennaCentral.getChargingPoints());
+        System.out.println("Available at Vienna Central: " + viennaCentral.getAvailableChargingPoints().size());
     }
 
     private static void printHeader(String title) {

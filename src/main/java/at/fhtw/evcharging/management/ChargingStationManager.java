@@ -3,6 +3,7 @@ package at.fhtw.evcharging.management;
 import at.fhtw.evcharging.model.ChargingMode;
 import at.fhtw.evcharging.model.ChargingPoint;
 import at.fhtw.evcharging.model.ChargingStation;
+import at.fhtw.evcharging.model.OperatingStatus;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -57,6 +58,11 @@ public class ChargingStationManager {
         ChargingPoint chargingPoint = new ChargingPoint(chargingPointId, chargingMode);
         chargingStation.addChargingPoint(chargingPoint);
         return chargingPoint;
+    }
+
+    /** US2.3: change the Operating Status of a Charging Point, e.g. when it is broken or repaired. */
+    public void setOperatingStatus(String chargingPointId, OperatingStatus operatingStatus) {
+        getChargingPoint(chargingPointId).setOperatingStatus(operatingStatus);
     }
 
     public ChargingPoint getChargingPoint(String chargingPointId) {

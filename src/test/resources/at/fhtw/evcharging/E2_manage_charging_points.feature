@@ -105,3 +105,19 @@ Feature: E2 Manage Charging Points
       | St. Poelten Center  | 2     |
       | Bregenz Harbour     | 5     |
       | Eisenstadt Palace   | 3     |
+
+  # US2.3: As the Owner, I want to change the Operating Status of a Charging Point, e.g. when it is broken or repaired,
+  #        so that Customers only use working Charging Points.
+  @US2.3
+  Scenario: Owner marks a broken Charging Point as out of order
+    When the Owner sets the Operating Status of the Charging Point "VC-2" to "OUT_OF_ORDER"
+    Then the Charging Point "VC-2" has the Operating Status "OUT_OF_ORDER"
+    And the Charging Station "Vienna Central" has 3 Charging Points
+    And the Charging Station "Vienna Central" has 2 available Charging Points
+
+  @US2.3
+  Scenario: Owner marks a repaired Charging Point as available again
+    Given the Owner sets the Operating Status of the Charging Point "BH-4" to "OUT_OF_ORDER"
+    When the Owner sets the Operating Status of the Charging Point "BH-4" to "AVAILABLE"
+    Then the Charging Point "BH-4" has the Operating Status "AVAILABLE"
+    And the Charging Station "Bregenz Harbour" has 5 available Charging Points
